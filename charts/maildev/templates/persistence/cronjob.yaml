@@ -26,6 +26,8 @@ spec:
                         values:
                           - {{ .Release.Name }}
                   topologyKey: "kubernetes.io/hostname"
+                  namespaces: 
+                    - {{ .Release.Namespace }}
           containers:
             - name: delete-email-files
               image: "{{ .Values.maildev.persistence.cron.image.registry }}/{{ .Values.maildev.persistence.cron.image.repository }}:{{ .Values.maildev.persistence.cron.image.tag }}"
