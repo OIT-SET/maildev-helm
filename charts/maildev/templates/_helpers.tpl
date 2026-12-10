@@ -47,7 +47,7 @@ Selector labels
 */}}
 {{- define "maildev.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "maildev.name" . }}
-app.kubernetes.io/instance: {{ .Release.Name }}
+app.kubernetes.io/instance: {{ include "maildev.fullname" . }}
 {{- end }}
 
 {{/*

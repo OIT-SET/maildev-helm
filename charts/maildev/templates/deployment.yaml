@@ -12,6 +12,12 @@ spec:
   selector:
     matchLabels:
       {{- include "maildev.selectorLabels" . | nindent 6 }}
+  strategy:
+    {{- if .Values.maildev.persistence.enabled }}
+    type: Recreate
+    {{- else }}
+    type: RollingUpdate
+    {{- end }}
   template:
     metadata:
       {{- with .Values.podAnnotations }}
