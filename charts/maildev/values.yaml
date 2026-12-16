@@ -49,6 +49,26 @@ resources: {}
 #   cpu: 100m
 #   memory: 128Mi
 
+# -- Liveness probe for the maildev container
+livenessProbe:
+  httpGet:
+    path: /api/healthz
+    port: web
+  initialDelaySeconds: 60
+  periodSeconds: 60
+  successThreshold: 1
+  timeoutSeconds: 5
+
+# -- Readiness probe for the maildev container
+readinessProbe:
+  httpGet:
+    path: /api/healthz
+    port: web
+  initialDelaySeconds: 60
+  periodSeconds: 60
+  successThreshold: 1
+  timeoutSeconds: 5
+
 # -- container-level security context
 securityContext:
   allowPrivilegeEscalation: false
@@ -215,6 +235,28 @@ maildev:
       cookieSecret: ""
       # -- OIDC Issuer URL for OAuth2 Proxy
       oidcIssuerURL: ""
+      # -- Liveness probe for the OAuth2 Proxy sidecar
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /ping
+          port: 4180
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 60
+        successThreshold: 1
+        timeoutSeconds: 5
+      # -- Readiness probe for the OAuth2 Proxy sidecar
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /ping
+          port: 4180
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 60
+        successThreshold: 1
+        timeoutSeconds: 5
   persistence:
     # -- Use a PVC to persist data
     enabled: false

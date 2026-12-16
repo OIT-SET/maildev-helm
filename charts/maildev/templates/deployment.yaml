@@ -148,14 +148,14 @@ spec:
             - name: smtp
               containerPort: {{ .Values.services.smtp.port }}
               protocol: TCP
+          {{- with .Values.livenessProbe }}
           livenessProbe:
-            httpGet:
-              path: /api/healthz
-              port: web
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.readinessProbe }}
           readinessProbe:
-            httpGet:
-              path: /api/healthz
-              port: web
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           {{- with .Values.resources }}
           resources:
             {{- toYaml . | nindent 12 }}
@@ -228,27 +228,15 @@ spec:
               memory: 250Mi
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
+          {{- with .Values.maildev.config.oauth2_proxy.livenessProbe }}
           livenessProbe:
-            failureThreshold: 3
-            httpGet:
-              path: /ping
-              port: 4180
-              scheme: HTTP
-            initialDelaySeconds: 60
-            periodSeconds: 60
-            successThreshold: 1
-            timeoutSeconds: 5
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.maildev.config.oauth2_proxy.readinessProbe }}
           readinessProbe:
-            failureThreshold: 3
-            httpGet:
-              path: /ping
-              port: 4180
-              scheme: HTTP
-            initialDelaySeconds: 60
-            periodSeconds: 60
-            successThreshold: 1
-            timeoutSeconds: 5
-        {{- end }}      
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+        {{- end }}
       volumes:
         - name: data
           {{- if .Values.maildev.persistence.enabled }}
